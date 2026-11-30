@@ -5,6 +5,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -52,7 +53,23 @@ fun rememberRecordInspection(dao: InspectionRecordDao?): ((InspectionTask) -> Un
 fun InspectionHistoryScreen(dao: InspectionRecordDao, onBack: () -> Unit) {
     val records by remember(dao) { dao.observeAll() }.collectAsState(initial = null)
     val recordTask = rememberRecordInspection(dao)
-    val demoTask = InspectionTask("A203-DEMO", "投影仪", "A203 实验室", "待巡检")
+    var customDevice by rememberSaveable { mutableStateOf("投影仪") }
+    var customLocation by rememberSaveable { mutableStateOf("A203 实验室") }
+    val demoTask = InspectionTask("A203-DEMO", customDevice,location = customLocation, "待巡检")
+
+    OutlinedTextField(
+        value = customDevice,
+        onValueChange = { customDevice = it },
+        label = { Text("仪器名称") },
+        singleLine = true
+    )
+
+    OutlinedTextField(
+        value = customLocation,
+        onValueChange = { customLocation = it },
+        label = { Text("教室") },
+        singleLine = true
+    )
 
     Surface(Modifier.fillMaxSize()) {
         Column(
