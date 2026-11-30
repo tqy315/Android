@@ -57,20 +57,6 @@ fun InspectionHistoryScreen(dao: InspectionRecordDao, onBack: () -> Unit) {
     var customLocation by rememberSaveable { mutableStateOf("A203 实验室") }
     val demoTask = InspectionTask("A203-DEMO", customDevice,location = customLocation, "待巡检")
 
-    OutlinedTextField(
-        value = customDevice,
-        onValueChange = { customDevice = it },
-        label = { Text("仪器名称") },
-        singleLine = true
-    )
-
-    OutlinedTextField(
-        value = customLocation,
-        onValueChange = { customLocation = it },
-        label = { Text("教室") },
-        singleLine = true
-    )
-
     Surface(Modifier.fillMaxSize()) {
         Column(
             Modifier.safeDrawingPadding().padding(20.dp),
@@ -78,6 +64,21 @@ fun InspectionHistoryScreen(dao: InspectionRecordDao, onBack: () -> Unit) {
         ) {
             TextButton(onClick = onBack) { Text("返回首页") }
             Text("本机巡检历史", style = MaterialTheme.typography.headlineMedium)
+            OutlinedTextField(
+                value = customDevice,
+                onValueChange = { customDevice = it },
+                label = { Text("仪器名称") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            OutlinedTextField(
+                value = customLocation,
+                onValueChange = { customLocation = it },
+                label = { Text("教室") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
             Text("离线演示任务 · ${demoTask.deviceName} · ${demoTask.location}")
             Button(onClick = { recordTask?.invoke(demoTask) }, modifier = Modifier.testTag("recordDemo")) {
                 Text("记录已巡检")
